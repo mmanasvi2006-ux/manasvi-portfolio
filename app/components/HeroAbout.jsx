@@ -198,8 +198,16 @@ export function About() {
           <Draggable className="polaroid-stack p2" style={{ top: 140, right: 20, transform: "rotate(7deg)", width: 200 }}>
             <Washi tone="pink" style={{ top: -10, right: 20, transform: "rotate(14deg)" }} />
             <div className="polaroid">
-              <Ph tone="olive" label="study desk" style={{ height: 250 }} className="photo" />
-              <div className="caption">finals week ✿</div>
+              <div className="photo" style={{ position: "relative", height: 250 }}>
+                <Image
+                  src="/photos/IMG_7495_Original.jpg"
+                  alt="late night"
+                  fill
+                  sizes="400px"
+                  style={{ objectFit: "cover", objectPosition: "40% center" }}
+                />
+              </div>
+              <div className="caption">late night ✿</div>
             </div>
           </Draggable>
 
