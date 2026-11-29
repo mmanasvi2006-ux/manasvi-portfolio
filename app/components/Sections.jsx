@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Reveal, Draggable, Star, Sparkle, ArrowUpRight } from "./shared";
 import { AsciiOrchid, Lace } from "./Ornaments";
@@ -120,9 +120,65 @@ export const PHOTOS = [
   { src: "/photos/mirrors.jpg", cap: "mirrors at dinner", label: "mirrors at dinner", alt: "Warm light glowing behind framed mirrors in a quiet restaurant" },
 ];
 
-const GRID_INDICES   = PHOTOS.map((_, k) => k);
+const HEIGHTS = [240, 320, 200, 280, 260, 220, 300];
+const cardHeight = (i) => HEIGHTS[(i * 3) % 7];
+
+/* How many columns fit: 4 on computers, 3 on tablets, 2 on phones. */
+function useColumnCount() {
+  const [cols, setCols] = useState(4);
+  useEffect(() => {
+    const read = () => setCols(window.innerWidth <= 700 ? 2 : window.innerWidth <= 1100 ? 3 : 4);
+    read();
+    window.addEventListener("resize", read);
+    return () => window.removeEventListener("resize", read);
+  }, []);
+  return cols;
+}
+
+/* Scrapbook columns are built here instead of with CSS columns: iPhone Safari
+   mis-draws tilted cards inside CSS columns and leaves a sliver of a card behind.
+   Each photo goes into whichever column is currently shortest. */
+function splitIntoColumns(count) {
+  const cols = Array.from({ length: count }, () => ({ h: 0, items: [] }));
+  PHOTOS.forEach((_, i) => {
+    const shortest = cols.reduce((a, b) => (b.h < a.h ? b : a));
+    shortest.items.push(i);
+    shortest.h += cardHeight(i) + 80;
+  });
+  return cols.map((c) => c.items);
+}
+
+function GalleryCard({ i, onOpen, height }) {
+  return (
+    <div className={`polaroid tilt-${i % 3}`} onClick={() => onOpen(i)} data-cursor="photo">
+      <div className="photo" style={{ position: "relative", height }}>
+        <Image
+          src={PHOTOS[i].src}
+          alt={PHOTOS[i].alt}
+          fill
+          sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"
+          style={{ objectFit: "cover" }}
+        />
+      </div>
+      <div className="caption">{PHOTOS[i].cap}</div>
+    </div>
+  );
+}
 
 export function Gallery({ onOpen }) {
+  const cols = useColumnCount();
+  const [view, setView] = useState("scrapbook");
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("folio:gallery-view");
+      if (saved === "grid" || saved === "scrapbook") setView(saved);
+    } catch {}
+  }, []);
+  const choose = (v) => {
+    setView(v);
+    try { localStorage.setItem("folio:gallery-view", v); } catch {}
+  };
+
   return (
     <section id="gallery" className="section gallery">
       <div className="gallery-head">
@@ -130,31 +186,30 @@ export function Gallery({ onOpen }) {
         <Reveal delay={100} className="gallery-title">
           <span className="box">my eye</span> for everything
         </Reveal>
+        <div className="view-toggle" role="group" aria-label="Gallery layout">
+          {["scrapbook", "grid"].map((v) => (
+            <button
+              key={v}
+              type="button"
+              className={view === v ? "on" : ""}
+              aria-pressed={view === v}
+              onClick={() => choose(v)}
+              data-cursor="link"
+            >
+              {v}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <Reveal className="photo-grid">
-        {GRID_INDICES.map((i) => {
-          const h = [240, 320, 200, 280, 260, 220, 300][(i * 3) % 7];
-          return (
-            <div
-              className="polaroid"
-              key={i}
-              onClick={() => onOpen(i)}
-              data-cursor="photo"
-            >
-              <div className="photo" style={{ position: "relative", height: h }}>
-                <Image
-                  src={PHOTOS[i].src}
-                  alt={PHOTOS[i].alt}
-                  fill
-                  sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"
-                  style={{ objectFit: "cover" }}
-                />
+      <Reveal className={`photo-grid ${view}`}>
+        {view === "grid"
+          ? PHOTOS.map((_, i) => <GalleryCard key={i} i={i} onOpen={onOpen} />)
+          : splitIntoColumns(cols).map((items, c) => (
+              <div className="photo-col" key={c}>
+                {items.map((i) => <GalleryCard key={i} i={i} onOpen={onOpen} height={cardHeight(i)} />)}
               </div>
-              <div className="caption">{PHOTOS[i].cap}</div>
-            </div>
-          );
-        })}
+            ))}
       </Reveal>
       <Lace color="var(--paper)" />
     </section>
