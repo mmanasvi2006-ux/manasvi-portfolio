@@ -204,7 +204,7 @@ export function Lightbox({ index, onClose, onPrev, onNext }) {
 
 /* ---------- CONTACT ---------- */
 const LINKS = [
-  { lbl: "email",    val: "m.manasvi2006@gmail.com", href: "mailto:m.manasvi2006@gmail.com" },
+  { lbl: "email",    val: <>m.manasvi2006@<wbr />gmail.com</>, href: "mailto:m.manasvi2006@gmail.com" },
   { lbl: "github",   val: "@mmanasvi2006-ux",    href: "https://github.com/mmanasvi2006-ux" },
   { lbl: "linkedin", val: "manasvi mathur",    href: "https://www.linkedin.com/in/manasvi-mathur-7a9883342/" },
   { lbl: "résumé",   val: "view the pdf",        href: "/resume.pdf" },
