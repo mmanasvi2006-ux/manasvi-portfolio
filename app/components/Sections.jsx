@@ -1,19 +1,40 @@
 import { useEffect } from "react";
 import Image from "next/image";
-import { Reveal, Draggable, Washi, Star, Sparkle } from "./shared";
+import { Reveal, Draggable, Star, Sparkle } from "./shared";
+import { AsciiOrchid, Lace } from "./Ornaments";
 
 /* ---------- EXPERIENCE ---------- */
 const EXPERIENCE = [
   {
-    year: "2026 — now",
-    role: "VR Research Assistant",
-    co: "UNF · Dr. Brett Benda · Jacksonville, FL",
-    tags: ["unity", "vr", "machine learning"],
+    year: "oct '26 — now",
+    role: "Director of Professional Development",
+    co: "Women in Finance · UNF",
+    tags: ["resume reviews", "mock interviews", "programming"],
   },
   {
-    year: "2024 — 25",
+    year: "sep '26 — now",
+    role: "Marketing Chair",
+    co: "Osprey South Asian Association · UNF",
+    tags: ["5 events", "up to 400 guests", "instagram"],
+    href: "https://www.instagram.com/unf_osaa/",
+  },
+  {
+    year: "sep '26 — now",
+    role: "Secretary",
+    co: "Osprey Off-Campus Club · UNF",
+    tags: ["meeting notes", "event planning", "officer board"],
+  },
+  {
+    year: "jan '26 — now",
+    role: "VR Research Assistant",
+    co: "ViperLab · UNF · PI: Dr. Brett Benda",
+    tags: ["unity", "vr", "user studies"],
+    href: "https://viperlab.domains.unf.edu/",
+  },
+  {
+    year: "summer '25",
     role: "Undergraduate Research Assistant",
-    co: "UWF · HCI Lab · remote",
+    co: "UWF · HCI Lab · Pensacola, FL",
     tags: ["c / c++", "javascript", "hci"],
   },
   {
@@ -25,7 +46,7 @@ const EXPERIENCE = [
   {
     year: "summer '22",
     role: "Health Equity Research Scholar",
-    co: "FAMU · FAHES Program · remote",
+    co: "FAMU · FAHES Program · Tallahassee, FL",
     tags: ["public health", "data", "research"],
   },
   {
@@ -34,12 +55,6 @@ const EXPERIENCE = [
     co: "Stanton College Prep · Jacksonville, FL",
     tags: ["events", "photography", "leadership"],
   },
-  {
-    year: "2022 — 23",
-    role: "Club Tournament Director",
-    co: "Chess for Charity · Jacksonville, FL",
-    tags: ["tournaments", "community", "charity"],
-  },
 ];
 
 export function Experience() {
@@ -47,53 +62,65 @@ export function Experience() {
     <section id="experience" className="section experience grain">
       <div className="exp-head">
         <Reveal className="lhs">
-          <h2><span className="s">a</span>résumé,<br />in shorthand</h2>
-        </Reveal>
-        <Reveal delay={120} className="rhs">
-          "the act of building<br />
-          something is always more<br />
-          important than the result."
+          <h2>experience</h2>
         </Reveal>
       </div>
 
       <div className="exp-list">
-        {EXPERIENCE.map((e, i) => (
-          <Reveal as="div" delay={i * 60} className="exp-row" key={i} data-cursor="link">
-            <div className="year">{e.year}</div>
-            <div className="role-co">
-              <h4>{e.role}</h4>
-              <div className="co">{e.co}</div>
-            </div>
-            <div className="tags">
-              {e.tags.map((t) => <span key={t}>· {t}</span>)}
-            </div>
-            <div className="arrow">→</div>
-          </Reveal>
-        ))}
+        {EXPERIENCE.map((e, i) => {
+          const inner = (
+            <>
+              <div className="year">{e.year}</div>
+              <div className="role-co">
+                <h4>{e.role}</h4>
+                <div className="co">{e.co}</div>
+              </div>
+              <div className="tags">
+                {e.tags.map((t) => <span key={t}>· {t}</span>)}
+              </div>
+              <div className="arrow">{e.href ? "↗" : ""}</div>
+            </>
+          );
+          return (
+            <Reveal as="div" delay={i * 60} className={`exp-row ${e.href ? "has-link" : ""}`} key={i}>
+              {e.href ? (
+                <a className="exp-link" href={e.href} target="_blank" rel="noopener noreferrer" data-cursor="link">{inner}</a>
+              ) : inner}
+            </Reveal>
+          );
+        })}
       </div>
 
+      <Lace color="var(--burgundy)" />
     </section>
   );
 }
 
 /* ---------- GALLERY ---------- */
 export const PHOTOS = [
-  { src: "/photos/IMG_7370.JPG",            cap: "sunset · last drive",   label: "sunset · last drive" },
-  { src: "/photos/IMG_3491.JPG",            cap: "after the storm",       label: "after the storm" },
-  { src: "/photos/DSC08192_Original.jpg",   cap: "the raven · zion",      label: "the raven · zion" },
-  { src: "/photos/DSC07830_Original.jpg",   cap: "december reds",         label: "december reds" },
-  { src: "/photos/IMG_6248.JPG",            cap: "cotton-candy sky",      label: "cotton-candy sky" },
-  { src: "/photos/DSC03893_Original.jpg",   cap: "the sky on fire",       label: "the sky on fire" },
-  { src: "/photos/DSC07588_Original.jpg",   cap: "still water · mt. dora", label: "still water · mt. dora" },
-  { src: "/photos/DSC07876_Original.jpg",   cap: "the bell · vegas",      label: "the bell · vegas" },
-  { src: "/photos/IMG_5800.JPG",            cap: "geese, going home",     label: "geese, going home" },
-  { src: "/photos/DSC06875_Original.jpg",   cap: "garden, after rain",    label: "garden, after rain" },
-  { src: "/photos/DSC08471_Original.jpg",   cap: "the strip · dusk",      label: "the strip · dusk" },
-  { src: "/photos/DSC08136_Original.jpg",   cap: "the long way · zion",   label: "the long way · zion" },
+  { src: "/photos/palace-fine-arts.jpg", cap: "palace of fine arts · sf", label: "palace of fine arts · sf", alt: "The domed rotunda of the Palace of Fine Arts across its lagoon" },
+  { src: "/photos/stained-glass.jpg", cap: "stained glass, after dark", label: "stained glass, after dark", alt: "Glowing stained-glass panels on a building front at night" },
+  { src: "/photos/DSC08192_Original.jpg",   cap: "the raven · zion",      label: "the raven · zion", alt: "A raven against the canyon walls of Zion National Park" },
+  { src: "/photos/DSC03893_Original.jpg",   cap: "the sky on fire",       label: "the sky on fire", alt: "A sunset sky burning orange and red" },
+  { src: "/photos/chinatown-lanterns.jpg", cap: "lantern alley · chinatown, sf", label: "lantern alley · chinatown, sf", alt: "A narrow Chinatown alley strung with red lanterns" },
+  { src: "/photos/motoring-coffee.jpg", cap: "coffee + cyber-shot", label: "coffee + cyber-shot", alt: "Iced drinks, glasses and a Sony Cyber-shot on a wooden table" },
+  { src: "/photos/crissy-field.jpg", cap: "the bridge from the sand · sf", label: "the bridge from the sand · sf", alt: "The Golden Gate Bridge seen across a sandy beach on a clear day" },
+  { src: "/photos/puzzle-room.jpg", cap: "the puzzle room", label: "the puzzle room", alt: "A small room with walls covered in wooden children's puzzles and painted tiles" },
+  { src: "/photos/IMG_7370.JPG",            cap: "sunset · last drive",   label: "sunset · last drive", alt: "Sunset sky over the road on a last drive" },
+  { src: "/photos/porsche-cafe.jpg", cap: "motoring coffee · sf", label: "motoring coffee · sf", alt: "A vintage cream Porsche parked on a rug inside Motoring Coffee in San Francisco" },
+  { src: "/photos/DSC08136_Original.jpg",   cap: "the long way · zion",   label: "the long way · zion", alt: "A long road winding through Zion National Park" },
+  { src: "/photos/bar-stairs.jpg", cap: "upstairs, after hours", label: "upstairs, after hours", alt: "Stairs leading up to a dim bar lit by glowing orange panels" },
+  { src: "/photos/IMG_3491.JPG",            cap: "after the storm",       label: "after the storm", alt: "Sky clearing after a storm" },
+  { src: "/photos/chinatown-mural.jpg", cap: "the mural · chinatown, sf", label: "the mural · chinatown, sf", alt: "A colorful painted mural on a brick wall above painted planters" },
+  { src: "/photos/marina-boats.jpg", cap: "yellow taxi boat · the marina, sf", label: "yellow taxi boat · the marina, sf", alt: "A yellow water taxi docked among sailboats under a deep blue sky" },
+  { src: "/photos/DSC07830_Original.jpg",   cap: "december reds",         label: "december reds", alt: "Deep red leaves in December" },
+  { src: "/photos/IMG_6248.JPG",            cap: "cotton-candy sky",      label: "cotton-candy sky", alt: "Pink and blue cotton-candy clouds at dusk" },
+  { src: "/photos/DSC07588_Original.jpg",   cap: "still water · mt. dora", label: "still water · mt. dora", alt: "Calm, still lake water at Mount Dora, Florida" },
+  { src: "/photos/DSC08471_Original.jpg",   cap: "the strip · dusk",      label: "the strip · dusk", alt: "The Las Vegas Strip lit up at dusk" },
+  { src: "/photos/mirrors.jpg", cap: "mirrors at dinner", label: "mirrors at dinner", alt: "Warm light glowing behind framed mirrors in a quiet restaurant" },
 ];
 
-const STRING_INDICES = [0, 1, 2, 3, 4];
-const GRID_INDICES   = [5, 6, 7, 8, 9, 10, 11];
+const GRID_INDICES   = PHOTOS.map((_, k) => k);
 
 export function Gallery({ onOpen }) {
   return (
@@ -103,37 +130,6 @@ export function Gallery({ onOpen }) {
         <Reveal delay={100} className="gallery-title">
           <span className="box">my eye</span> for everything
         </Reveal>
-        <Reveal delay={200} className="gallery-sub">
-          twelve frames from the road. mostly accidental, all favorites.
-        </Reveal>
-      </div>
-
-      <div className="string-row">
-        <div className="row">
-          {STRING_INDICES.map((i, k) => {
-            const rot = [-3, 4, -2, 3, -4][k];
-            return (
-              <div className="hung" key={i} style={{ width: 180, transform: `rotate(${rot}deg)` }}>
-                <div
-                  className="polaroid"
-                  onClick={() => onOpen(i)}
-                  data-cursor="photo"
-                >
-                  <div className="photo" style={{ position: "relative", height: 210 }}>
-                    <Image
-                      src={PHOTOS[i].src}
-                      alt={PHOTOS[i].label}
-                      fill
-                      sizes="180px"
-                      style={{ objectFit: "cover" }}
-                    />
-                  </div>
-                  <div className="caption">{PHOTOS[i].cap}</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
       <Reveal className="photo-grid">
@@ -149,7 +145,7 @@ export function Gallery({ onOpen }) {
               <div className="photo" style={{ position: "relative", height: h }}>
                 <Image
                   src={PHOTOS[i].src}
-                  alt={PHOTOS[i].label}
+                  alt={PHOTOS[i].alt}
                   fill
                   sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"
                   style={{ objectFit: "cover" }}
@@ -160,6 +156,7 @@ export function Gallery({ onOpen }) {
           );
         })}
       </Reveal>
+      <Lace color="var(--paper)" />
     </section>
   );
 }
@@ -188,7 +185,7 @@ export function Lightbox({ index, onClose, onPrev, onNext }) {
         <div className="photo" style={{ position: "relative" }}>
           <Image
             src={p.src}
-            alt={p.label}
+            alt={p.alt}
             fill
             sizes="80vw"
             style={{ objectFit: "cover" }}
@@ -207,9 +204,10 @@ export function Lightbox({ index, onClose, onPrev, onNext }) {
 
 /* ---------- CONTACT ---------- */
 const LINKS = [
-  { lbl: "email",    val: "n01585314@unf.edu",   href: "mailto:n01585314@unf.edu" },
+  { lbl: "email",    val: "m.manasvi2006@gmail.com", href: "mailto:m.manasvi2006@gmail.com" },
   { lbl: "github",   val: "@mmanasvi2006-ux",    href: "https://github.com/mmanasvi2006-ux" },
-  { lbl: "linkedin", val: "in/manasvi-mathur",   href: "https://www.linkedin.com/in/manasvi-mathur-7a9883342/" },
+  { lbl: "linkedin", val: "manasvi mathur",    href: "https://www.linkedin.com/in/manasvi-mathur-7a9883342/" },
+  { lbl: "résumé",   val: "view the pdf",        href: "/resume.pdf" },
 ];
 
 export function Contact() {
@@ -224,9 +222,8 @@ export function Contact() {
               <span className="ink">my folio.</span>
             </div>
             <p className="contact-blurb">
-              I'm always up for a coffee, a coding collab, a photoshoot, or
-              a long conversation about why monospaced fonts are quietly the
-              prettiest. Reach out — I'll write back.
+              I'm open to research collaborations, internships, and photoshoots.
+              Email is the best way to reach me.
             </p>
 
             <div className="contact-links">
@@ -250,43 +247,42 @@ export function Contact() {
           </Reveal>
 
           <div className="contact-collage">
-            <Draggable style={{ position: "absolute", top: 30, left: 40, transform: "rotate(-3deg)" }}>
-              <div className="ticket">
-                admit one<br />
-                <span className="num">★ M·M ★</span>
-                folio no. 001<br />
-                2026 · jacksonville
-              </div>
-            </Draggable>
-
-            <Draggable className="c-photo" style={{ top: 100, right: 30, transform: "rotate(5deg)", width: 280, position: "absolute" }}>
-              <Washi style={{ top: -10, left: 40, transform: "rotate(-6deg)" }} />
+            <Draggable className="c-photo" style={{ top: 40, right: 0, transform: "rotate(2deg)", width: 220, position: "absolute" }}>
               <div className="polaroid">
-                <div className="photo" style={{ position: "relative", height: 360 }}>
+                <div className="photo" style={{ position: "relative", height: 270 }}>
                   <Image
                     src="/photos/DSC06905_Original.jpg"
-                    alt="self · for the road"
+                    alt="Manasvi on the road"
                     fill
-                    sizes="280px"
+                    sizes="220px"
                     style={{ objectFit: "cover", objectPosition: "30% center" }}
                   />
                 </div>
-                <div className="caption">till next time ✿</div>
+                <div className="caption">till next time</div>
               </div>
             </Draggable>
 
-            <div className="star-l"><Star size={70} color="var(--olive)" /></div>
-            <div className="star-m"><Sparkle size={50} color="var(--amaranth)" /></div>
-            <div className="star-s"><Star size={30} color="var(--amaranth)" /></div>
+            <Draggable className="c-photo-2" style={{ top: 330, right: 230, transform: "rotate(-3deg)", width: 170, position: "absolute" }}>
+              <div className="polaroid">
+                <div className="photo" style={{ position: "relative", height: 200 }}>
+                  <Image
+                    src="/photos/DSC08687_Original.jpg"
+                    alt="Manasvi smiling at dinner"
+                    fill
+                    sizes="170px"
+                    style={{ objectFit: "cover", objectPosition: "55% center" }}
+                  />
+                </div>
+                <div className="caption">dinner, after</div>
+              </div>
+            </Draggable>
 
-            <div className="signature">— m.</div>
+            <div className="contact-orchid"><AsciiOrchid variant="single" cols={44} rows={26} /></div>
           </div>
         </div>
 
         <footer className="footer">
-          <span>© 2026 manasvi mathur · all rights reserved</span>
-          <span>★ designed with love, debugged with coffee ★</span>
-          <span>v 1.0 · jacksonville, fl</span>
+          <span>© 2026 manasvi mathur</span>
         </footer>
       </div>
     </section>

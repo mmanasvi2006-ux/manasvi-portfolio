@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Cursor, Nav } from "./components/shared";
+import { Cursor, Nav, TidyButton } from "./components/shared";
 import { Hero, About } from "./components/HeroAbout";
 import { Projects } from "./components/Projects";
 import { Experience, Gallery, Lightbox, Contact, PHOTOS } from "./components/Sections";
@@ -24,6 +24,7 @@ export default function Page() {
       <Experience />
       <Gallery onOpen={open} />
       <Contact />
+      <TidyButton />
       {lightboxIdx != null && (
         <Lightbox index={lightboxIdx} onClose={close} onNext={next} onPrev={prev} />
       )}

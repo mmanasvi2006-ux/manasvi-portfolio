@@ -1,49 +1,69 @@
 import { useState, useRef, useEffect } from "react";
 import { Reveal } from "./shared";
+import { asciiOrchidText } from "./Ornaments";
 
 /* ---------- virtual filesystem ---------- */
 
-const ABOUT = `manasvi mathur · cs '27 · unf
-photographer · builder of small visual things.
-this folio is one of them. type 'ls projects' to see the rest.`;
+const ABOUT = `manasvi mathur · cs '28 · unf
+vr research assistant · photographer · builder of small visual things.
+type 'ls projects' to see what I've been working on.`;
 
 const PROJECTS_FS = {
-  petalpress: {
-    "README.md": `PetalPress
-==========
-a self-hosted journaling CMS for film photographers — uploads
-contact sheets, auto-arranges them into editorial spreads, and
-lets you publish a clean public site in one click.
+  "icu-datathon": {
+    "README.md": `ICU Clinical Decision Support Model
+==================================
+winner · Mayo Clinic Datathon · spring 2026
 
-why? because journals deserve typesetting.`,
-    "stack.txt": "next.js, postgres, tailwind, sharp, s3",
-    "meta.txt": `shipped · 2025 · solo
+a predictive model built on vital signs and lab values from the
+MIMIC intensive care unit dataset, with the Claude and Gemini APIs
+integrated for natural-language interpretation of clinical signals.
+
+built with a 7-person team. the award covers publication fees
+for the paper that comes out of it.`,
+    "stack.txt": "python, claude api, gemini api, mimic",
+    "meta.txt": `won · spring 2026 · team of 7
+role: modeling + llm integration`,
+  },
+  "vr-hand-remap": {
+    "README.md": `VR Hand-Remapping Study
+=======================
+ViperLab · University of North Florida · PI: Dr. Brett Benda
+
+unity scenes for a VR study on perceptual thresholds in
+hand-remapping rehabilitation tasks: how far can a virtual hand
+drift from your real one before you notice?
+
+ran in-person sessions for 24 participants. data collection is
+done; the team plans to submit a paper and poster to VR conferences.`,
+    "stack.txt": "unity, vr",
+    "meta.txt": `ongoing · 2026 · viperlab, unf
+role: scene building + study sessions + analysis`,
+  },
+  "eye-rx-entry": {
+    "README.md": `Eye Prescription Entry
+======================
+HCI Lab · University of West Florida · summer 2025
+
+led a project comparing three ways to enter eye prescriptions:
+full typing, dropdown menus, and numeric shorthand. measured entry
+time and error rate per method to find the fastest, most accurate
+way to record patient data.
+
+part of a lab effort on faster, more accurate medical data entry.`,
+    "stack.txt": "c, c++, javascript",
+    "meta.txt": `summer 2025 · uwf hci lab
+role: project lead`,
+  },
+  folio: {
+    "README.md": `folio
+=====
+the site you're on. draggable polaroids, a custom cursor,
+and this shell. designed and built by me.
+
+type 'cd ..' to go back.`,
+    "stack.txt": "next.js, react, vercel",
+    "meta.txt": `live · 2026 · solo
 role: design + dev`,
-  },
-  loop: {
-    "README.md": `Loop
-====
-a real-time study room for UNF CS students — pomodoro timers
-sync across friends, presence avatars show who's locked in,
-and a shared queue of lo-fi sets keeps the vibe consistent.
-
-manifesto: study alone, together. no algorithm, no feed.
-just timers, friends, and ~vibes.`,
-    "stack.txt": "react, ws, redis, supabase, framer",
-    "meta.txt": `in development · 2026 · 2 collaborators
-role: frontend + design`,
-  },
-  atlas: {
-    "README.md": `Atlas of Small Things
-=====================
-a computer-vision side project that catalogs the textures I
-shoot (lace, peeling paint, tile, shadow) and lets me search
-my own archive by visual mood. trained on ~3k of my own photos.
-
-the model learned my taste before I did.`,
-    "stack.txt": "python, pytorch, clip, fastapi, next.js",
-    "meta.txt": `personal · 2024–25 · weekend project
-role: everything`,
   },
 };
 
@@ -55,7 +75,7 @@ const HELP_TEXT = `available commands:
   clear         clear the screen
   help          show this message
 
-try: cd projects && ls && cat petalpress/README.md`;
+try: cd projects && ls && cat icu-datathon/README.md`;
 
 /* ---------- fs helpers ---------- */
 
@@ -64,7 +84,7 @@ function displayPath(cwd) {
 }
 
 function dirContents(cwd) {
-  if (cwd.length === 0) return ["about.txt", "projects/"];
+  if (cwd.length === 0) return ["about.txt", "orchid.txt", "projects/"];
   if (cwd.length === 1 && cwd[0] === "projects")
     return Object.keys(PROJECTS_FS).map((n) => n + "/");
   if (cwd.length === 2 && cwd[0] === "projects" && PROJECTS_FS[cwd[1]])
@@ -74,6 +94,7 @@ function dirContents(cwd) {
 
 function readFile(cwd, name) {
   if (cwd.length === 0 && name === "about.txt") return ABOUT;
+  if (cwd.length === 0 && name === "orchid.txt") return asciiOrchidText(56, 26, "single");
   if (cwd.length === 2 && cwd[0] === "projects" && PROJECTS_FS[cwd[1]])
     return PROJECTS_FS[cwd[1]][name];
   return undefined;
@@ -104,7 +125,6 @@ function resolveDir(cwd, target) {
 /* ---------- terminal component ---------- */
 
 const BANNER = [
-  "folio shell · v1.0",
   "type 'help' for a list of commands. start with 'ls'.",
   "",
 ];
@@ -259,7 +279,6 @@ function Shell() {
           <span className="dot c"></span>
         </div>
         <div className="title">folio · shell</div>
-        <div className="idx">★ ~/projects</div>
       </div>
       <div className="sh-body" ref={scrollRef}>
         {history.map((h, i) => {
@@ -297,11 +316,10 @@ export function Projects() {
       <div className="projects-head">
         <Reveal className="projects-script">projects,</Reveal>
         <Reveal delay={100} className="projects-title">
-          things i've<br />built lately
+          things i'm<br />working on
         </Reveal>
         <Reveal delay={200} className="projects-sub">
-          poke around · <br/>
-          ★ type 'ls' to begin ★
+          type 'ls' to begin
         </Reveal>
       </div>
 

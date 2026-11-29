@@ -60,49 +60,91 @@ export function Washi({ tone = "thulian", style }) {
   return <div className={`washi ${tone}`} style={style} />;
 }
 
-/* --- draggable wrapper -------------------------------------- */
+/* --- draggable wrapper --------------------------------------
+   Stays inside its own section so it can't wander over other
+   content. "tidy up" (TidyButton) sends everything home. */
 export function Draggable({ children, initial = { x: 0, y: 0 }, className = "", style }) {
   const [pos, setPos] = useState(initial);
   const [dragging, setDragging] = useState(false);
-  const startRef = useRef({ x: 0, y: 0, posX: 0, posY: 0 });
+  const ref = useRef(null);
+  const startRef = useRef({});
+
+  useEffect(() => {
+    const onTidy = () => setPos(initial);
+    window.addEventListener("folio:tidy", onTidy);
+    return () => window.removeEventListener("folio:tidy", onTidy);
+  }, []);
 
   useEffect(() => {
     if (!dragging) return;
     const onMove = (e) => {
-      const dx = e.clientX - startRef.current.x;
-      const dy = e.clientY - startRef.current.y;
-      setPos({ x: startRef.current.posX + dx, y: startRef.current.posY + dy });
+      const s = startRef.current;
+      const dx = Math.max(s.minX, Math.min(s.maxX, e.clientX - s.x));
+      const dy = Math.max(s.minY, Math.min(s.maxY, e.clientY - s.y));
+      setPos({ x: s.posX + dx, y: s.posY + dy });
     };
-    const onUp = () => setDragging(false);
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseup", onUp);
+    const onUp = () => {
+      setDragging(false);
+      window.dispatchEvent(new Event("folio:moved"));
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
     return () => {
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseup", onUp);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
     };
   }, [dragging]);
 
   const onDown = (e) => {
+    if (e.button !== 0) return;
+    if (window.matchMedia("(max-width: 700px)").matches) return;
     e.preventDefault();
     e.stopPropagation();
-    startRef.current = { x: e.clientX, y: e.clientY, posX: pos.x, posY: pos.y };
+    const r = ref.current.getBoundingClientRect();
+    const sec = ref.current.closest("section")?.getBoundingClientRect() ||
+      { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
+    const pad = 12;
+    startRef.current = {
+      x: e.clientX, y: e.clientY, posX: pos.x, posY: pos.y,
+      minX: Math.min(0, sec.left + pad - r.left), maxX: Math.max(0, sec.right - pad - r.right),
+      minY: Math.min(0, sec.top + pad - r.top), maxY: Math.max(0, sec.bottom - pad - r.bottom),
+    };
     setDragging(true);
   };
 
   return (
     <div
+      ref={ref}
       className={`scrap draggable ${className}`}
       data-cursor="grab"
       style={{
         ...style,
         transform: `${style?.transform || ""} translate(${pos.x}px, ${pos.y}px)`,
         zIndex: dragging ? 50 : style?.zIndex || 1,
-        transition: dragging ? "none" : "transform .25s cubic-bezier(.2,.7,.2,1)",
+        transition: dragging ? "none" : "transform .5s cubic-bezier(.2,.7,.2,1)",
       }}
-      onMouseDown={onDown}
+      onPointerDown={onDown}
     >
       {children}
     </div>
+  );
+}
+
+export function TidyButton() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const on = () => setShow(true);
+    window.addEventListener("folio:moved", on);
+    return () => window.removeEventListener("folio:moved", on);
+  }, []);
+  return (
+    <button
+      className={`tidy-btn ${show ? "in" : ""}`}
+      data-cursor="link"
+      onClick={() => { window.dispatchEvent(new Event("folio:tidy")); setShow(false); }}
+    >
+      ↺ tidy up
+    </button>
   );
 }
 
@@ -202,12 +244,20 @@ export function Cursor() {
 /* --- nav ---------------------------------------------------- */
 export function Nav() {
   const [wide, setWide] = useState(true);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     const onScroll = () => setWide(window.scrollY < 80);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  const close = () => setOpen(false);
 
   const items = [
     ["about", "about"],
@@ -218,17 +268,28 @@ export function Nav() {
   ];
 
   return (
-    <nav className={`nav ${wide ? "wide" : ""}`} data-cursor="link">
-      <span className="nav-mm">M·M</span>
-      <span className="nav-tag">folio · 2026</span>
+    <nav className={`nav ${wide ? "wide" : ""} ${open ? "open" : ""}`} data-cursor="link">
+      <a href="#top" className="nav-mm" onClick={close}>M·M</a>
       <span className="nav-spacer" />
-      {items.map(([href, label]) => (
-        <a key={href} href={`#${href}`} data-cursor="link">
-          {label}
-        </a>
-      ))}
+      <button
+        type="button"
+        className="nav-toggle"
+        aria-expanded={open}
+        aria-controls="nav-links"
+        onClick={() => setOpen((o) => !o)}
+        data-cursor="link"
+      >
+        {open ? "close ×" : "menu"}
+      </button>
+      <div id="nav-links" className="nav-links">
+        {items.map(([href, label]) => (
+          <a key={href} href={`#${href}`} data-cursor="link" onClick={close}>
+            {label}
+          </a>
+        ))}
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" data-cursor="link" onClick={close}>résumé ↗</a>
+      </div>
       <span className="nav-spacer" />
-      <span className="nav-tag" style={{ textAlign: "right" }}>★ jacksonville, fl</span>
     </nav>
   );
 }
