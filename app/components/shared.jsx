@@ -289,7 +289,7 @@ export function Nav() {
 
   return (
     <nav className={`nav ${wide ? "wide" : ""} ${open ? "open" : ""}`} data-cursor="link">
-      <a href="#top" className="nav-mm" onClick={close}>M·M</a>
+      <a href="#top" className="nav-mm" onClick={close}>MM</a>
       <span className="nav-spacer" />
       <button
         type="button"

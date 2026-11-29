@@ -114,7 +114,7 @@ export const PHOTOS = [
   { src: "/photos/chinatown-mural.jpg", cap: "the mural · chinatown, sf", label: "the mural · chinatown, sf", alt: "A colorful painted mural on a brick wall above painted planters" },
   { src: "/photos/marina-boats.jpg", cap: "yellow taxi boat · the marina, sf", label: "yellow taxi boat · the marina, sf", alt: "A yellow water taxi docked among sailboats under a deep blue sky" },
   { src: "/photos/DSC07830_Original.jpg",   cap: "december reds",         label: "december reds", alt: "Deep red leaves in December" },
-  { src: "/photos/IMG_6248.JPG",            cap: "cotton-candy sky",      label: "cotton-candy sky", alt: "Pink and blue cotton-candy clouds at dusk" },
+  { src: "/photos/cotton-candy-sky.jpg",            cap: "cotton-candy sky",      label: "cotton-candy sky", alt: "Pink and blue cotton-candy clouds at dusk" },
   { src: "/photos/DSC07588_Original.jpg",   cap: "still water · mt. dora", label: "still water · mt. dora", alt: "Calm, still lake water at Mount Dora, Florida" },
   { src: "/photos/DSC08471_Original.jpg",   cap: "the strip · dusk",      label: "the strip · dusk", alt: "The Las Vegas Strip lit up at dusk" },
   { src: "/photos/mirrors.jpg", cap: "mirrors at dinner", label: "mirrors at dinner", alt: "Warm light glowing behind framed mirrors in a quiet restaurant" },
