@@ -1876,3 +1876,37 @@ a, button, [data-cursor] { cursor: pointer; }
   .nav.open .nav-links a { font-size: 13px; letter-spacing: .18em; padding: 13px 10px; border-radius: 12px; }
   .nav.open .nav-links a.nav-resume { margin-top: 6px; text-align: center; }
 }
+
+/* v2.8 · phone fixes: video back, centered headings, contact photos back */
+@media (max-width: 700px) {
+  /* hero: headshot, then the golden gate video full width under it */
+  .hero-inner { justify-content: center; }
+  .hero .scrap-photo { width: 62% !important; }
+  .hero .scrap-photo .photo { height: 250px !important; }
+  .hero .scrap-photo-2.gg {
+    display: block; position: relative !important; top: auto !important; right: auto !important;
+    bottom: auto !important; left: auto !important; width: 94% !important; margin-top: 6px;
+  }
+
+  /* projects + experience headings centered */
+  .projects-head { align-items: center; text-align: center; }
+  .projects-sub { text-align: center; }
+  .exp-head { align-items: center; text-align: center; margin-bottom: 32px; }
+  .exp-head .lhs { width: 100%; }
+  .exp-head .lhs h2 { font-size: clamp(36px, 12vw, 52px); }
+
+  /* contact: both photos side by side instead of hidden */
+  .contact-collage {
+    min-height: 0; max-width: none; width: 100%;
+    display: flex; justify-content: center; align-items: flex-start; gap: 14px;
+    padding: 28px 0 40px;
+  }
+  .contact-collage .c-photo, .contact-collage .c-photo-2 {
+    display: block; position: relative !important; top: auto !important; right: auto !important;
+    bottom: auto !important; left: auto !important;
+  }
+  .contact-collage .c-photo { width: 52% !important; }
+  .contact-collage .c-photo .photo { height: 230px !important; }
+  .contact-collage .c-photo-2 { width: 42% !important; margin-top: 46px; }
+  .contact-collage .c-photo-2 .photo { height: 180px !important; }
+}

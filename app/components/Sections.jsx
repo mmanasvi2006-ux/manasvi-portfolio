@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import Image from "next/image";
-import { Reveal, Draggable, Star, Sparkle } from "./shared";
+import { Reveal, Draggable, Star, Sparkle, ArrowUpRight } from "./shared";
 import { AsciiOrchid, Lace } from "./Ornaments";
 
 /* ---------- EXPERIENCE ---------- */
@@ -78,7 +78,7 @@ export function Experience() {
               <div className="tags">
                 {e.tags.map((t) => <span key={t}>· {t}</span>)}
               </div>
-              <div className="arrow">{e.href ? "↗" : ""}</div>
+              <div className="arrow">{e.href ? <ArrowUpRight /> : ""}</div>
             </>
           );
           return (

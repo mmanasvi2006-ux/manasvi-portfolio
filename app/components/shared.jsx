@@ -45,6 +45,26 @@ export function Sparkle({ size = 32, color = "currentColor", style }) {
   );
 }
 
+/* --- up-right arrow, drawn so phones don't swap in the ↗ emoji --- */
+export function ArrowUpRight({ size = "0.9em", style }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ display: "inline-block", verticalAlign: "-0.1em", ...style }}
+      aria-hidden="true"
+    >
+      <path d="M4 12 L12 4 M5.5 4 H12 V10.5" />
+    </svg>
+  );
+}
+
 /* --- polaroid ----------------------------------------------- */
 export function Polaroid({ tone = "chalk", label, caption, height = 240, className = "", style, onClick }) {
   return (
@@ -287,7 +307,7 @@ export function Nav() {
             {label}
           </a>
         ))}
-        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" data-cursor="link" onClick={close}>résumé ↗</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume" data-cursor="link" onClick={close}>résumé <ArrowUpRight /></a>
       </div>
       <span className="nav-spacer" />
     </nav>
