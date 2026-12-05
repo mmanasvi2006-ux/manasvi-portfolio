@@ -217,6 +217,8 @@ export function Gallery({ onOpen }) {
 }
 
 export function Lightbox({ index, onClose, onPrev, onNext }) {
+  // width ÷ height of the open photo, read once it loads, so the frame fits its real shape
+  const [ratio, setRatio] = useState(4 / 3);
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
@@ -237,13 +239,18 @@ export function Lightbox({ index, onClose, onPrev, onNext }) {
   return (
     <div className="lightbox" onClick={onClose}>
       <div className="frame" onClick={(e) => e.stopPropagation()}>
-        <div className="photo" style={{ position: "relative" }}>
+        <div className="photo" style={{ position: "relative", "--r": ratio }}>
           <Image
+            key={p.src}
             src={p.src}
             alt={p.alt}
             fill
-            sizes="80vw"
-            style={{ objectFit: "cover" }}
+            sizes="(max-width: 700px) 92vw, 1100px"
+            style={{ objectFit: "contain" }}
+            onLoad={(e) => {
+              const img = e.currentTarget;
+              if (img.naturalWidth && img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
+            }}
             priority
           />
         </div>

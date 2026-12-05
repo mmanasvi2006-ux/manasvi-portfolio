@@ -1981,3 +1981,36 @@ a, button, [data-cursor] { cursor: pointer; }
 .view-toggle button:hover { background: rgba(246,243,232,.12); }
 .view-toggle button.on { background: var(--paper); color: var(--burgundy); }
 .view-toggle button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+/* v3.1: photo viewer. The frame had no width (the image fills its box, so the box
+   collapsed to the caption). Size the photo to its real shape, as big as fits. */
+.lightbox .frame { max-width: none; padding: 16px 16px 64px; }
+.lightbox .frame .photo {
+  --r: 1.333;
+  aspect-ratio: var(--r);
+  width: min(86vw, 1100px, calc((100vh - 240px) * var(--r)));
+  width: min(86vw, 1100px, calc((100dvh - 240px) * var(--r)));
+  height: auto;
+}
+.lightbox .frame .caption { margin-top: 14px; }
+@media (max-width: 700px) {
+  .lightbox { padding: 16px; }
+  .lightbox .frame { padding: 10px 10px 52px; }
+  .lightbox .frame .photo {
+    width: min(calc(100vw - 56px), calc((100vh - 220px) * var(--r)));
+    width: min(calc(100vw - 56px), calc((100dvh - 220px) * var(--r)));
+  }
+  .lightbox .nav-btn { top: auto; bottom: 14px; transform: none; width: 44px; height: 44px; }
+  .lightbox .counter { bottom: 28px; }
+  .lightbox .close { top: -14px; right: -6px; width: 38px; height: 38px; }
+}
+
+/* v3.1: bigger caption and close button in the photo viewer */
+.lightbox .frame .caption { font-size: 22px; margin-top: 16px; }
+.lightbox .frame { padding-bottom: 72px; }
+.lightbox .close { width: 56px; height: 56px; top: -20px; right: -20px; font-size: 32px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+@media (max-width: 700px) {
+  .lightbox .frame .caption { font-size: 18px; margin-top: 12px; }
+  .lightbox .frame { padding-bottom: 56px; }
+  .lightbox .close { width: 46px; height: 46px; top: -18px; right: -8px; font-size: 24px; }
+}
