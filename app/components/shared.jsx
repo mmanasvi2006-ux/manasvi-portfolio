@@ -83,7 +83,7 @@ export function Washi({ tone = "thulian", style }) {
 /* --- draggable wrapper --------------------------------------
    Stays inside its own section so it can't wander over other
    content. "tidy up" (TidyButton) sends everything home. */
-export function Draggable({ children, initial = { x: 0, y: 0 }, className = "", style }) {
+export function Draggable({ children, initial = { x: 0, y: 0 }, className = "", style, locked = false }) {
   const [pos, setPos] = useState(initial);
   const [dragging, setDragging] = useState(false);
   const ref = useRef(null);
@@ -101,11 +101,13 @@ export function Draggable({ children, initial = { x: 0, y: 0 }, className = "", 
       const s = startRef.current;
       const dx = Math.max(s.minX, Math.min(s.maxX, e.clientX - s.x));
       const dy = Math.max(s.minY, Math.min(s.maxY, e.clientY - s.y));
+      if (Math.abs(e.clientX - s.x) > 3 || Math.abs(e.clientY - s.y) > 3) s.moved = true;
       setPos({ x: s.posX + dx, y: s.posY + dy });
     };
     const onUp = () => {
       setDragging(false);
-      window.dispatchEvent(new Event("folio:moved"));
+      // only offer "put photos back" when something actually moved, not on a plain click
+      if (startRef.current.moved) window.dispatchEvent(new Event("folio:moved"));
     };
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
@@ -131,6 +133,15 @@ export function Draggable({ children, initial = { x: 0, y: 0 }, className = "", 
     };
     setDragging(true);
   };
+
+  // locked pieces keep the scrapbook look and position but can't be dragged
+  if (locked) {
+    return (
+      <div className={`scrap locked ${className}`} style={{ ...style, zIndex: style?.zIndex || 1 }}>
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div
@@ -163,7 +174,7 @@ export function TidyButton() {
       data-cursor="link"
       onClick={() => { window.dispatchEvent(new Event("folio:tidy")); setShow(false); }}
     >
-      ↺ tidy up
+      ↺ put photos back
     </button>
   );
 }

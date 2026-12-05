@@ -309,6 +309,14 @@ export function Contact() {
           </Reveal>
 
           <div className="contact-collage">
+            <div className="drag-hint drag-hint--left" aria-hidden="true">
+              go ahead,
+              <br />rearrange my life
+              <svg viewBox="0 0 60 40" width="46" height="31" className="drag-hint-arrow">
+                <path d="M54 4 C 46 22, 30 30, 10 30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M17 23 L 9 30 L 18 35" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
             <Draggable className="c-photo" style={{ top: 40, right: 0, transform: "rotate(2deg)", width: 220, position: "absolute" }}>
               <div className="polaroid">
                 <div className="photo" style={{ position: "relative", height: 270 }}>

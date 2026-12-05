@@ -33,7 +33,7 @@ export function Hero() {
         </div>
 
         {/* scrapbook overlays */}
-        <Draggable
+        <Draggable locked
           className="scrap-photo"
           style={{ top: 130, right: "5%", transform: "rotate(2deg)", width: 230 }}
         >
@@ -52,7 +52,7 @@ export function Hero() {
           </div>
         </Draggable>
 
-        <Draggable
+        <Draggable locked
           className="scrap-photo-2 gg gg-plain"
           style={{ top: 205, right: "calc(5% + 192px)", transform: "rotate(-1.5deg)", width: 320, zIndex: 3 }}
         >
@@ -109,6 +109,14 @@ export function About() {
         </Reveal>
 
         <div className="about-collage">
+          <div className="drag-hint" aria-hidden="true">
+            not glued down yet.
+            <br />move them around
+            <svg viewBox="0 0 60 40" width="46" height="31" className="drag-hint-arrow">
+              <path d="M54 4 C 46 22, 30 30, 10 30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M17 23 L 9 30 L 18 35" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
           <Draggable className="polaroid-stack p1" style={{ top: 40, left: 20, transform: "rotate(-2.4deg)", width: 240 }}>
             <div className="polaroid">
               <div className="photo" style={{ position: "relative", height: 300 }}>
