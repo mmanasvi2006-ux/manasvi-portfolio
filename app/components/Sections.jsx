@@ -41,7 +41,7 @@ const EXPERIENCE = [
     year: "2023 — 24",
     role: "Radiology Volunteer",
     co: "Mayo Clinic · Jacksonville, FL",
-    tags: ["mri / ct", "intake", "clinical ops"],
+    tags: ["100 hours", "mri / ct", "clinical ops"],
   },
   {
     year: "summer '22",
