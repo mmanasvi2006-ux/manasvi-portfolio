@@ -45,3 +45,6 @@ next-env.d.ts
 /sheet-*.jpg
 /public/photos/portfolio/
 /public/photos/DSC06948_Original.JPG
+
+# compiled résumé (the copy the site serves is public/resume.pdf)
+/resume/*.pdf

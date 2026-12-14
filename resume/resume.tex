@@ -1,0 +1,193 @@
+%-------------------------
+% Manasvi Mathur — résumé
+% Built on Jake Gutierrez's "Jake's Resume" template (MIT License).
+% To make the PDF (from this folder):  tectonic resume.tex
+% Then copy resume.pdf to ../public/resume.pdf so the website links to it.
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\fi
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated pdf is machine readable/ATS parsable
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Manasvi Mathur} \\ \vspace{1pt}
+    \small 904-408-7673 $|$ \href{mailto:m.manasvi2006@gmail.com}{\underline{m.manasvi2006@gmail.com}} $|$
+    \href{https://manasvi-portfolio-nine.vercel.app}{\underline{manasvi-portfolio-nine.vercel.app}} $|$
+    Jacksonville, FL
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of North Florida}{Jacksonville, FL}
+      {Bachelor of Science in Computer Science, GPA: 3.42, Dean's List (Spring 2026, Summer 2026)}{Expected May 2028}
+      \resumeItemListStart
+        \resumeItem{Relevant Coursework: Programming I and II, Theory of Computation, Linear Algebra, Calculus I, II, and III}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Virtual Reality (VR) Research Assistant}{Jan 2026 -- Present}
+      {ViperLab, University of North Florida (PI: Dr. Brett Benda)}{Jacksonville, FL}
+      \resumeItemListStart
+        \resumeItem{Built the Unity scenes for a VR study on perceptual thresholds in hand-remapping rehabilitation tasks}
+        \resumeItem{Ran in-person sessions for a 24-participant study, guiding participants through VR tasks and recording data}
+        \resumeItem{Support analysis of participant interaction data to identify detection thresholds for remapped hand positions}
+        \resumeItem{Completed data collection with the team, which plans to submit a paper and poster to VR conferences}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Undergraduate Research Assistant}{May 2025 -- Aug 2025}
+      {Human-Computer Interaction (HCI) Lab, University of West Florida}{Pensacola, FL}
+      \resumeItemListStart
+        \resumeItem{Led a project testing full typing, dropdown menus, and numeric shorthand for entering eye prescriptions}
+        \resumeItem{Compared entry time and error rate per method to find the fastest, most accurate way to record patient data}
+        \resumeItem{Used C, C++, and JavaScript for the project, part of a lab effort on faster, more accurate medical data entry}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Radiology Volunteer (100 hours)}{Aug 2023 -- May 2024}
+      {Mayo Clinic}{Jacksonville, FL}
+      \resumeItemListStart
+        \resumeItem{Directed patients to MRI, CT, and X-ray appointments and assisted with intake and paperwork at the front desk}
+        \resumeItem{Learned clinical operations and patient-facing workflows while supporting a busy hospital radiology department}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Health Equity Research Scholar}{Jun 2022 -- Aug 2022}
+      {Florida A\&M Health Equity Scholars (FAHES) Program, Florida A\&M University}{Tallahassee, FL}
+      \resumeItemListStart
+        \resumeItem{Researched socioeconomic determinants of cardiovascular disease and obesity risk across different income groups}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{ICU Clinical Decision Support Model} $|$ \emph{Python, Claude API, Gemini API, MIMIC}}{Spring 2026}
+          \resumeItemListStart
+            \resumeItem{Won the Mayo Clinic Datathon with a 7-person team; the award covers publication fees for a resulting paper}
+            \resumeItem{Helped build a predictive model on vital signs and lab values from the MIMIC Intensive Care Unit (ICU) dataset}
+            \resumeItem{Helped integrate the Claude and Gemini APIs into the model for natural language interpretation of clinical signals}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------LEADERSHIP-----------
+\section{Leadership}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Director of Professional Development}{Oct 2026 -- Present}
+      {Women in Finance, University of North Florida}{Jacksonville, FL}
+      \resumeItemListStart
+        \resumeItem{Plan professional development programming for members, including resume reviews and mock interviews}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Marketing Chair}{Sep 2026 -- Present}
+      {Osprey South Asian Association, University of North Florida}{Jacksonville, FL}
+      \resumeItemListStart
+        \resumeItem{Planned 5 cultural events in one semester, drawing up to 400 UNF students and Jacksonville community members}
+        \resumeItem{Manage the club's Instagram account, which has grown from about 300 to nearly 500 followers over the semester}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Secretary}{Sep 2026 -- Present}
+      {Osprey Off-Campus Club, University of North Florida}{Jacksonville, FL}
+      \resumeItemListStart
+        \resumeItem{Take notes at club meetings and share them with officers and members so decisions and next steps are recorded}
+        \resumeItem{Help the officer board plan club events and meetings for students who live off campus throughout the semester}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Java, Python, C, C++, JavaScript, TypeScript, HTML} \\
+     \textbf{Developer Tools}{: Unity, JFLAP, Claude API, Gemini API} \\
+     \textbf{Spoken Languages}{: English and Hindi (Fluent)}
+    }}
+ \end{itemize}
+
+\end{document}
